@@ -6,17 +6,18 @@ Every number here is produced by the `benchmark` workflow in the repository, on 
 
 | property | value |
 |---|---|
-| runner image | ubuntu24 20261129.29.1 |
-| cpu | AMD EPYC 9V74 80-Core Processor |
+| runner image | ubuntu24-arm64 20261213.212.1 |
+| cpu |  |
 | cpu cores | 4 |
 | memory | 15.6 GB |
+| arch | aarch64 |
 | kernel | Linux 7.0.0-1020-azure |
 | zig | 0.17.1 |
-| date | 2026-12-20 |
+| date | 2026-12-21 |
 
 ## Method
 
-Two network namespaces joined by a veth pair. Traffic enters the tunnel device (MTU 8500), leaves through the same SOCKS5 server (hev-socks5-server) for every engine, and reaches the servers in the second namespace. Engines are interleaved: each round starts every engine once and runs every scenario against it, so background noise spreads evenly. CPU comes from `/proc/<pid>/stat` and memory from `VmRSS`, summed over all processes of an engine.
+Two network namespaces joined by a veth pair. Traffic enters the tunnel device (MTU 8500), leaves through the same SOCKS5 server (hev-socks5-server) for every engine, and reaches the servers in the second namespace. Engines are interleaved: each round starts every engine once and runs every scenario against it, so background noise spreads evenly. CPU comes from `/proc/<pid>/stat` and memory from `Pss` in `/proc/<pid>/smaps_rollup`, summed over all processes of an engine so shared pages count once.
 
 Duration 8 s per scenario, 2 rounds, 4 queues. Memory is read twice: the highest sample while the scenario runs, and again after 5 s of idle, which shows whether an engine gives the memory back.
 
@@ -60,50 +61,50 @@ engine hands the memory back or keeps it for the life of the process.
 
 ## Raw results
 
-| engine | scenario | median | cpu % | max rss MB | rss after idle MB |
+| engine | scenario | median | cpu % | max pss MB | pss after idle MB |
 |---|---|---:|---:|---:|---:|
-| zeptun-userspace | tcp-up-1 | 24.442 Gbit/s | 92 | 3.1 | 1.7 |
-| zeptun-userspace | tcp-up-10 | 30.035 Gbit/s | 141 | 10.1 | 2.7 |
-| zeptun-userspace | tcp-down-1 | 14.616 Gbit/s | 100 | 2.9 | 2.7 |
-| zeptun-userspace | tcp-down-10 | 28.653 Gbit/s | 184 | 6.3 | 2.8 |
-| zeptun-userspace | rr | 14614 tps p50=66us p99=90us p99.9=340us  | 37 | 2.9 | 2.8 |
-| zeptun-userspace | rr-8x1k | 50276 tps p50=152us p99=296us p99.9=1376us  | 93 | 3.0 | 2.9 |
-| zeptun-userspace | crr | 2823 tps p50=340us p99=396us p99.9=744us  | 44 | 4.8 | 4.7 |
-| zeptun-userspace | udp-100k | 99982 echo pps (100.0% of 99992 sent)  | 46 | 5.4 | 4.7 |
-| zeptun-userspace | udp-gso-100k | 99974 echo pps (100.0% of 99988 sent)  | 30 | 5.5 | 4.6 |
-| hev | tcp-up-1 | 15.276 Gbit/s | 96 | 8.8 | 8.6 |
-| hev | tcp-up-10 | 26.184 Gbit/s | 184 | 10.5 | 8.8 |
-| hev | tcp-down-1 | 14.830 Gbit/s | 100 | 8.9 | 8.8 |
-| hev | tcp-down-10 | 29.565 Gbit/s | 204 | 9.5 | 8.8 |
-| hev | rr | 13746 tps p50=71us p99=93us p99.9=110us  | 44 | 8.8 | 8.8 |
-| hev | rr-8x1k | 44365 tps p50=168us p99=384us p99.9=512us  | 133 | 8.9 | 8.8 |
-| hev | crr | 2463 tps p50=396us p99=456us p99.9=592us  | 61 | 8.8 | 8.8 |
-| hev | udp-100k | 99978 echo pps (100.0% of 99992 sent)  | 57 | 9.0 | 9.0 |
-| hev | udp-gso-100k | 99973 echo pps (100.0% of 99992 sent)  | 56 | 9.3 | 9.2 |
-| zeptun-hybrid | tcp-up-1 | 15.516 Gbit/s | 100 | 2.3 | 2.0 |
-| zeptun-hybrid | tcp-up-10 | 26.468 Gbit/s | 190 | 3.8 | 2.9 |
-| zeptun-hybrid | tcp-down-1 | 15.448 Gbit/s | 100 | 3.1 | 2.8 |
-| zeptun-hybrid | tcp-down-10 | 29.519 Gbit/s | 222 | 3.9 | 2.9 |
-| zeptun-hybrid | rr | 13002 tps p50=75us p99=98us p99.9=292us  | 46 | 3.0 | 2.7 |
-| zeptun-hybrid | rr-8x1k | 44635 tps p50=156us p99=436us p99.9=560us  | 151 | 2.8 | 2.5 |
-| zeptun-hybrid | crr | 2166 tps p50=448us p99=544us p99.9=920us  | 69 | 6.3 | 6.0 |
-| zeptun-hybrid | udp-100k | 99976 echo pps (100.0% of 99992 sent)  | 56 | 6.7 | 6.2 |
-| zeptun-hybrid | udp-gso-100k | 99973 echo pps (100.0% of 99988 sent)  | 29 | 6.7 | 6.4 |
-| tun2socks | tcp-up-1 | 6.870 Gbit/s | 180 | 17.3 | 17.3 |
-| tun2socks | tcp-up-10 | 10.293 Gbit/s | 272 | 35.0 | 34.0 |
-| tun2socks | tcp-down-1 | 4.007 Gbit/s | 164 | 37.4 | 21.8 |
-| tun2socks | tcp-down-10 | 7.957 Gbit/s | 265 | 134.9 | 134.9 |
-| tun2socks | rr | 8615 tps p50=114us p99=144us p99.9=186us  | 72 | 147.9 | 147.9 |
-| tun2socks | rr-8x1k | 28652 tps p50=260us p99=600us p99.9=1056us  | 157 | 148.5 | 22.2 |
-| tun2socks | crr | 1644 tps p50=592us p99=752us p99.9=1808us  | 95 | 36.9 | 36.9 |
-| tun2socks | udp-100k | 68473 echo pps (68.5% of 99980 sent)  | 216 | 33.6 | 32.0 |
-| tun2socks | udp-gso-100k | 70711 echo pps (70.7% of 99980 sent)  | 225 | 32.4 | 31.9 |
+| zeptun-userspace | tcp-up-1 | 23.900 Gbit/s | 98 | 2.9 | 1.6 |
+| zeptun-userspace | tcp-up-10 | 32.288 Gbit/s | 141 | 9.9 | 2.6 |
+| zeptun-userspace | tcp-down-1 | 20.602 Gbit/s | 99 | 2.8 | 2.6 |
+| zeptun-userspace | tcp-down-10 | 26.171 Gbit/s | 195 | 6.1 | 2.7 |
+| zeptun-userspace | rr | 10640 tps p50=90us p99=134us p99.9=164us  | 32 | 2.8 | 2.7 |
+| zeptun-userspace | rr-8x1k | 39002 tps p50=194us p99=388us p99.9=512us  | 75 | 2.9 | 2.7 |
+| zeptun-userspace | crr | 2010 tps p50=476us p99=600us p99.9=664us  | 34 | 3.6 | 3.6 |
+| zeptun-userspace | udp-100k | 99976 echo pps (100.0% of 100000 sent)  | 35 | 4.2 | 3.6 |
+| zeptun-userspace | udp-gso-100k | 99973 echo pps (100.0% of 99988 sent)  | 26 | 4.5 | 3.5 |
+| hev | tcp-up-1 | 17.016 Gbit/s | 92 | 1.3 | 1.0 |
+| hev | tcp-up-10 | 33.157 Gbit/s | 186 | 3.1 | 1.3 |
+| hev | tcp-down-1 | 20.287 Gbit/s | 99 | 1.4 | 1.3 |
+| hev | tcp-down-10 | 28.055 Gbit/s | 223 | 2.0 | 1.3 |
+| hev | rr | 9577 tps p50=112us p99=134us p99.9=170us  | 40 | 1.3 | 1.3 |
+| hev | rr-8x1k | 34994 tps p50=220us p99=492us p99.9=648us  | 126 | 1.4 | 1.3 |
+| hev | crr | 1719 tps p50=560us p99=664us p99.9=728us  | 62 | 1.4 | 1.3 |
+| hev | udp-100k | 99985 echo pps (100.0% of 99996 sent)  | 46 | 1.5 | 1.5 |
+| hev | udp-gso-100k | 99978 echo pps (100.0% of 99992 sent)  | 48 | 1.8 | 1.7 |
+| zeptun-hybrid | tcp-up-1 | 16.185 Gbit/s | 100 | 2.1 | 1.9 |
+| zeptun-hybrid | tcp-up-10 | 31.791 Gbit/s | 214 | 3.7 | 2.7 |
+| zeptun-hybrid | tcp-down-1 | 18.836 Gbit/s | 100 | 3.0 | 2.5 |
+| zeptun-hybrid | tcp-down-10 | 37.045 Gbit/s | 223 | 3.7 | 2.8 |
+| zeptun-hybrid | rr | 9311 tps p50=112us p99=142us p99.9=176us  | 38 | 2.8 | 2.7 |
+| zeptun-hybrid | rr-8x1k | 33898 tps p50=222us p99=492us p99.9=664us  | 145 | 2.7 | 2.5 |
+| zeptun-hybrid | crr | 1530 tps p50=632us p99=792us p99.9=888us  | 64 | 5.4 | 5.1 |
+| zeptun-hybrid | udp-100k | 99980 echo pps (100.0% of 100000 sent)  | 40 | 5.7 | 5.2 |
+| zeptun-hybrid | udp-gso-100k | 99978 echo pps (100.0% of 99992 sent)  | 27 | 5.8 | 5.4 |
+| tun2socks | tcp-up-1 | 4.820 Gbit/s | 183 | 17.0 | 16.6 |
+| tun2socks | tcp-up-10 | 7.645 Gbit/s | 272 | 37.3 | 36.7 |
+| tun2socks | tcp-down-1 | 3.401 Gbit/s | 160 | 39.2 | 19.9 |
+| tun2socks | tcp-down-10 | 8.163 Gbit/s | 260 | 139.3 | 139.3 |
+| tun2socks | rr | 5463 tps p50=178us p99=240us p99.9=272us  | 67 | 139.3 | 139.3 |
+| tun2socks | rr-8x1k | 20271 tps p50=368us p99=808us p99.9=1232us  | 167 | 145.9 | 145.9 |
+| tun2socks | crr | 1169 tps p50=832us p99=1008us p99.9=2784us  | 99 | 145.9 | 33.9 |
+| tun2socks | udp-100k | 53183 echo pps (53.2% of 99992 sent)  | 212 | 34.7 | 32.3 |
+| tun2socks | udp-gso-100k | 52398 echo pps (52.4% of 99984 sent)  | 213 | 31.6 | 30.8 |
 
-zeptun: startup 3 ms, idle 1188 KB, 5 wakeups in 20 s | tcp 1000: 3104 KB (conns: 1000/1000 established, 0 failed, 2515 conn/s) | udp 1000: 2744 KB (udp flows: 1000/1000 answered, 11687 flows/s)
-hev: startup 3 ms, idle 538 KB, 2 wakeups in 20 s | tcp 1000: 9129 KB (conns: 1000/1000 established, 0 failed, 2670 conn/s) | udp 1000: 8997 KB (udp flows: 1000/1000 answered, 10362 flows/s)
-singbox-system: startup 40 ms, idle 54040 KB, 6 wakeups in 20 s | tcp 1000: 70175 KB (conns: 1000/1000 established, 0 failed, 1786 conn/s) | udp 1000: 64971 KB (udp flows: 0/1000 answered, 0 flows/s)
-singbox-gvisor: startup 39 ms, idle 55732 KB, 126 wakeups in 20 s | tcp 1000: 90831 KB (conns: 1000/1000 established, 0 failed, 1637 conn/s) | udp 1000: 94379 KB (udp flows: 0/1000 answered, 0 flows/s)
-tun2socks: startup 4 ms, idle 11188 KB, 228 wakeups in 20 s | tcp 1000: 58700 KB (conns: 1000/1000 established, 0 failed, 1585 conn/s) | udp 1000: 114292 KB (udp flows: 1000/1000 answered, 6071 flows/s)
+zeptun: startup 3 ms, idle 1076 KB, 4 wakeups in 20 s | tcp 1000: 2980 KB (conns: 1000/1000 established, 0 failed, 1906 conn/s) | udp 1000: 2696 KB (udp flows: 1000/1000 answered, 8558 flows/s)
+hev: startup 3 ms, idle 498 KB, 2 wakeups in 20 s | tcp 1000: 8986 KB (conns: 1000/1000 established, 0 failed, 1833 conn/s) | udp 1000: 8958 KB (udp flows: 1000/1000 answered, 13946 flows/s)
+singbox-system: startup 48 ms, idle 52712 KB, 6 wakeups in 20 s | tcp 1000: 68491 KB (conns: 1000/1000 established, 0 failed, 1279 conn/s) | udp 1000: 62951 KB (udp flows: 0/1000 answered, 0 flows/s)
+singbox-gvisor: startup 48 ms, idle 54844 KB, 126 wakeups in 20 s | tcp 1000: 89343 KB (conns: 1000/1000 established, 0 failed, 1009 conn/s) | udp 1000: 92043 KB (udp flows: 0/1000 answered, 0 flows/s)
+tun2socks: startup 4 ms, idle 10548 KB, 220 wakeups in 20 s | tcp 1000: 57940 KB (conns: 1000/1000 established, 0 failed, 1040 conn/s) | udp 1000: 113788 KB (udp flows: 1000/1000 answered, 6153 flows/s)
 
 ## Reproducing
 

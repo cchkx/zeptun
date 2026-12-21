@@ -5,26 +5,26 @@
 <text x="16" y="68" font-size="12" font-weight="600" fill="#334155">tcp-up-1</text>
 <text x="142" y="90" text-anchor="end" font-size="12" fill="#475569">zeptun-hybrid</text>
 <rect x="150" y="76" width="249" height="16" rx="3" fill="#2563eb"/>
-<text x="407" y="90" font-size="12" fill="#0f172a">99.85 %</text>
+<text x="407" y="90" font-size="12" fill="#0f172a">99.75 %</text>
 <text x="142" y="114" text-anchor="end" font-size="12" fill="#475569">zeptun-userspace</text>
-<rect x="150" y="100" width="228" height="16" rx="3" fill="#64748b"/>
-<text x="386" y="114" font-size="12" fill="#0f172a">91.60 %</text>
+<rect x="150" y="100" width="243" height="16" rx="3" fill="#64748b"/>
+<text x="401" y="114" font-size="12" fill="#0f172a">97.60 %</text>
 <text x="142" y="138" text-anchor="end" font-size="12" fill="#475569">hev</text>
-<rect x="150" y="124" width="240" height="16" rx="3" fill="#0f766e"/>
-<text x="398" y="138" font-size="12" fill="#0f172a">96.25 %</text>
+<rect x="150" y="124" width="230" height="16" rx="3" fill="#0f766e"/>
+<text x="388" y="138" font-size="12" fill="#0f172a">92.25 %</text>
 <text x="142" y="162" text-anchor="end" font-size="12" fill="#475569">tun2socks</text>
-<rect x="150" y="148" width="449" height="16" rx="3" fill="#b45309"/>
-<text x="607" y="162" font-size="12" fill="#0f172a">180 %</text>
+<rect x="150" y="148" width="456" height="16" rx="3" fill="#b45309"/>
+<text x="614" y="162" font-size="12" fill="#0f172a">183 %</text>
 <text x="16" y="202" font-size="12" font-weight="600" fill="#334155">tcp-up-10</text>
 <text x="142" y="224" text-anchor="end" font-size="12" fill="#475569">zeptun-hybrid</text>
-<rect x="150" y="210" width="473" height="16" rx="3" fill="#2563eb"/>
-<text x="631" y="224" font-size="12" fill="#0f172a">190 %</text>
+<rect x="150" y="210" width="534" height="16" rx="3" fill="#2563eb"/>
+<text x="692" y="224" font-size="12" fill="#0f172a">214 %</text>
 <text x="142" y="248" text-anchor="end" font-size="12" fill="#475569">zeptun-userspace</text>
-<rect x="150" y="234" width="351" height="16" rx="3" fill="#64748b"/>
-<text x="509" y="248" font-size="12" fill="#0f172a">141 %</text>
+<rect x="150" y="234" width="352" height="16" rx="3" fill="#64748b"/>
+<text x="510" y="248" font-size="12" fill="#0f172a">141 %</text>
 <text x="142" y="272" text-anchor="end" font-size="12" fill="#475569">hev</text>
-<rect x="150" y="258" width="458" height="16" rx="3" fill="#0f766e"/>
-<text x="616" y="272" font-size="12" fill="#0f172a">184 %</text>
+<rect x="150" y="258" width="464" height="16" rx="3" fill="#0f766e"/>
+<text x="622" y="272" font-size="12" fill="#0f172a">186 %</text>
 <text x="142" y="296" text-anchor="end" font-size="12" fill="#475569">tun2socks</text>
 <rect x="150" y="282" width="680" height="16" rx="3" fill="#b45309"/>
 <text x="838" y="296" font-size="12" fill="#0f172a">272 %</text>
@@ -34,24 +34,24 @@
 <text x="407" y="358" font-size="12" fill="#0f172a">99.90 %</text>
 <text x="142" y="382" text-anchor="end" font-size="12" fill="#475569">zeptun-userspace</text>
 <rect x="150" y="368" width="248" height="16" rx="3" fill="#64748b"/>
-<text x="406" y="382" font-size="12" fill="#0f172a">99.65 %</text>
+<text x="406" y="382" font-size="12" fill="#0f172a">99.35 %</text>
 <text x="142" y="406" text-anchor="end" font-size="12" fill="#475569">hev</text>
 <rect x="150" y="392" width="248" height="16" rx="3" fill="#0f766e"/>
-<text x="406" y="406" font-size="12" fill="#0f172a">99.55 %</text>
+<text x="406" y="406" font-size="12" fill="#0f172a">99.35 %</text>
 <text x="142" y="430" text-anchor="end" font-size="12" fill="#475569">tun2socks</text>
-<rect x="150" y="416" width="409" height="16" rx="3" fill="#b45309"/>
-<text x="567" y="430" font-size="12" fill="#0f172a">164 %</text>
+<rect x="150" y="416" width="400" height="16" rx="3" fill="#b45309"/>
+<text x="558" y="430" font-size="12" fill="#0f172a">160 %</text>
 <text x="16" y="470" font-size="12" font-weight="600" fill="#334155">tcp-down-10</text>
 <text x="142" y="492" text-anchor="end" font-size="12" fill="#475569">zeptun-hybrid</text>
-<rect x="150" y="478" width="553" height="16" rx="3" fill="#2563eb"/>
-<text x="711" y="492" font-size="12" fill="#0f172a">222 %</text>
+<rect x="150" y="478" width="555" height="16" rx="3" fill="#2563eb"/>
+<text x="713" y="492" font-size="12" fill="#0f172a">223 %</text>
 <text x="142" y="516" text-anchor="end" font-size="12" fill="#475569">zeptun-userspace</text>
-<rect x="150" y="502" width="459" height="16" rx="3" fill="#64748b"/>
-<text x="617" y="516" font-size="12" fill="#0f172a">184 %</text>
+<rect x="150" y="502" width="487" height="16" rx="3" fill="#64748b"/>
+<text x="645" y="516" font-size="12" fill="#0f172a">195 %</text>
 <text x="142" y="540" text-anchor="end" font-size="12" fill="#475569">hev</text>
-<rect x="150" y="526" width="509" height="16" rx="3" fill="#0f766e"/>
-<text x="667" y="540" font-size="12" fill="#0f172a">204 %</text>
+<rect x="150" y="526" width="556" height="16" rx="3" fill="#0f766e"/>
+<text x="714" y="540" font-size="12" fill="#0f172a">223 %</text>
 <text x="142" y="564" text-anchor="end" font-size="12" fill="#475569">tun2socks</text>
-<rect x="150" y="550" width="661" height="16" rx="3" fill="#b45309"/>
-<text x="819" y="564" font-size="12" fill="#0f172a">265 %</text>
+<rect x="150" y="550" width="648" height="16" rx="3" fill="#b45309"/>
+<text x="806" y="564" font-size="12" fill="#0f172a">260 %</text>
 </svg>
